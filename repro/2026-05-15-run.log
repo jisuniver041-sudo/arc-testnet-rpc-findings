@@ -1,0 +1,129 @@
+
+========== 1. chain id parity ==========
+  circle     0x4cef52
+  drpc       0x4cef52
+  thirdweb   0x4cef52
+
+========== 2. block-number divergence ==========
+  circle     0x286e70b (42395403)
+  drpc       0x286e70b (42395403)
+  thirdweb   0x286e70c (42395404)
+
+========== 3. Ethereum JSON-RPC method coverage ==========
+
+  -- circle --
+    web3_clientVersion                       OK  "reth/v1.11.3-2b7bd5e/x86_64-unknown-linux-gnu"
+    net_version                              OK  "5042002"
+    net_listening                            OK  true
+    net_peerCount                            OK  "0x6"
+    eth_protocolVersion                      OK  "0x5"
+    eth_syncing                              OK  false
+    eth_mining                               ERR: unimplemented
+    eth_hashrate                             OK  "0x0"
+    eth_coinbase                             ERR: unimplemented
+    eth_accounts                             OK  []
+    eth_gasPrice                             OK  "0x4a8270a40"
+    eth_maxPriorityFeePerGas                 OK  "0xf4240"
+    eth_feeHistory                           OK  {"baseFeePerGas":["0x4a817c800","0x4a817c800","0x4a817c800","0x4a817c800","0x4a8
+    eth_blobBaseFee                          OK  "0x1"
+    eth_getBlockByNumber                     OK  {"baseFeePerGas":"0x4a817c800","blobGasUsed":"0x0","difficulty":"0x0","excessBlo
+    eth_getBlockByNumber                     OK  {"hash":"0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f","pa
+    eth_getBlockByNumber                     OK  {"hash":"0xb45e4e581b447d017d9a65f0239f400e0305dafd4562e85459e1a3f734f13927","pa
+    eth_getBlockByNumber                     OK  {"baseFeePerGas":"0x4a817c800","blobGasUsed":"0x0","difficulty":"0x0","excessBlo
+    eth_getBlockByNumber                     OK  {"baseFeePerGas":"0x4a817c800","blobGasUsed":"0x0","difficulty":"0x0","excessBlo
+    eth_getTransactionCount                  OK  "0x0"
+    eth_getBalance                           OK  "0x2cb8a229c1b81f12ea0c862"
+    eth_getCode                              OK  "0x"
+    eth_getStorageAt                         OK  "0x0000000000000000000000000000000000000000000000000000000000000000"
+    txpool_status                            ERR: this request method is not supported
+    txpool_content                           ERR: this request method is not supported
+    debug_traceBlockByNumber                 OK  [{"result":{"failed":false,"gas":101888,"returnValue":"0x00000000000000000000000
+    trace_block                              OK  [{"action":{"from":"0xec99db63d914db3350956b4d137f67f4aa5377a2","callType":"call
+    eth_subscribe                            OK  
+
+  -- drpc --
+    web3_clientVersion                       OK  "Geth/v10.0.0/drpc"
+    net_version                              OK  "5042002"
+    net_listening                            OK  true
+    net_peerCount                            OK  "0x2a"
+    eth_protocolVersion                      OK  "0x3f"
+    eth_syncing                              OK  false
+    eth_mining                               OK  false
+    eth_hashrate                             OK  "0x0"
+    eth_coinbase                             OK  "0x0000000000000000000000000000000000000000"
+    eth_accounts                             OK  []
+    eth_gasPrice                             OK  "0x4a8270a40"
+    eth_maxPriorityFeePerGas                 OK  "0xf4240"
+    eth_feeHistory                           OK  {"baseFeePerGas":["0x4a817c800","0x4a817c800","0x4a817c800","0x4a817c800","0x4a8
+    eth_blobBaseFee                          OK  "0x1"
+    eth_getBlockByNumber                     OK  {"hash":"0xa56f9b640ec6beb15a9601fc5748e9986ca254bfbb2082d62ad2e05d1f7fc18a","pa
+    eth_getBlockByNumber                     OK  {"hash":"0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f","pa
+    eth_getBlockByNumber                     OK  null
+    eth_getBlockByNumber                     OK  {"hash":"0x1af48df4ad20321a01bd2f90959156443cbebc747b283950e83902b2ed673a9c","pa
+    eth_getBlockByNumber                     OK  {"hash":"0x9581a778ff2ffc8fa61c6dc50bd0c668623c37044a258714f8aebcf09e5233a3","pa
+    eth_getTransactionCount                  OK  "0x0"
+    eth_getBalance                           OK  "0x2cb8a229c1b81f12ea0c862"
+    eth_getCode                              OK  "0x"
+    eth_getStorageAt                         OK  "0x0000000000000000000000000000000000000000000000000000000000000000"
+    txpool_status                            ERR: method is not available
+    txpool_content                           OK  {"pending":{"0x1490562275577a7edcdbbd19e4bfdf1d536d5ed1":{"457":{"type":"0x2","c
+    debug_traceBlockByNumber                 ERR: Error: -32602, Tracer object with 'tracer' param is required for debug_traceBlockByNumber
+    trace_block                              ERR: Temporary internal error. Please retry, trace-id: 648001a55e773778404b845e5db8beed
+    eth_subscribe                            ERR: Temporary internal error. Please retry, trace-id: 9c467cbd14996f3f4658e6f7c90c5dce
+
+  -- thirdweb --
+    web3_clientVersion                       OK  "thirdweb/1.0"
+    net_version                              OK  "5042002"
+    net_listening                            OK  true
+    net_peerCount                            OK  "0x12"
+    eth_protocolVersion                      OK  "0x5"
+    eth_syncing                              OK  false
+    eth_mining                               ERR: unimplemented
+    eth_hashrate                             OK  "0x0"
+    eth_coinbase                             ERR: unimplemented
+    eth_accounts                             OK  []
+    eth_gasPrice                             OK  "0x4a8270a40"
+    eth_maxPriorityFeePerGas                 OK  "0xf4240"
+    eth_feeHistory                           OK  {"baseFeePerBlobGas":["0x1","0x1","0x1","0x1","0x1","0x1"],"baseFeePerGas":["0x4
+    eth_blobBaseFee                          OK  "0x1"
+    eth_getBlockByNumber                     OK  {"baseFeePerGas":"0x4a817c800","blobGasUsed":"0x0","difficulty":"0x0","excessBlo
+    eth_getBlockByNumber                     OK  {"baseFeePerGas":"0x3b9aca00","blobGasUsed":"0x0","difficulty":"0x0","excessBlob
+    eth_getBlockByNumber                     OK  null
+    eth_getBlockByNumber                     OK  {"baseFeePerGas":"0x4a817c800","blobGasUsed":"0x0","difficulty":"0x0","excessBlo
+    eth_getBlockByNumber                     OK  {"baseFeePerGas":"0x4a817c800","blobGasUsed":"0x0","difficulty":"0x0","excessBlo
+    eth_getTransactionCount                  OK  "0x0"
+    eth_getBalance                           OK  "0x2cb8a229c1b81f12ea0c862"
+    eth_getCode                              OK  "0x"
+    eth_getStorageAt                         OK  "0x0000000000000000000000000000000000000000000000000000000000000000"
+    txpool_status                            ERR: this request method is not supported
+    txpool_content                           ERR: Invalid method txpool_content
+    debug_traceBlockByNumber                 ERR: Invalid method debug_traceBlockByNumber
+    trace_block                              ERR: Invalid method trace_block
+    eth_subscribe                            ERR: Internal error
+
+========== 4. error-format compliance (bogus method) ==========
+  circle     code=-32601  jsonrpc=2.0  msg="Method not found"
+  drpc       code=-32601  jsonrpc=2.0  msg="method is not available"
+  thirdweb   code=-32601  jsonrpc=2.0  msg="Method not found"
+
+========== 5. gas price + native fee model ==========
+  circle     gasPrice=0x4a8270a40  tip=0xf4240  baseFee=0x4a817c800
+  drpc       gasPrice=0x4a8270a40  tip=0xf4240  baseFee=0x4a817c800
+  thirdweb   gasPrice=0x4a8270a40  tip=0xf4240  baseFee=0x4a817c800
+
+========== 6. genesis block parity ==========
+  circle     genesis hash=0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f
+  drpc       genesis hash=0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f
+  thirdweb   genesis hash=0xe20e653af4441e8c6088e172b129d56420139824400477287b46e7101ae2bb1f
+
+========== 7. JSON-RPC batch support ==========
+  circle     [{"jsonrpc":"2.0","id":1,"result":"0x286e786"},{"jsonrpc":"2.0","id":2,"result":"0x4cef52"}]
+  drpc       [{"id":1,"jsonrpc":"2.0","result":"0x286e787"},{"id":2,"jsonrpc":"2.0","result":"0x4cef52"}]
+  thirdweb   [{"id":1,"jsonrpc":"2.0","result":"0x286e787"},{"id":2,"jsonrpc":"2.0","result":"0x4cef52"}]
+
+========== 8. CORS preflight (browser access) ==========
+  circle     HTTP/2 200 ;access-control-allow-credentials: true access-control-allow-headers: Content-Type,Authorization,User-Agent;access-control-allow-methods: GET, POST, OPTIONS access-control-allow-origin: https://example.com
+  drpc       HTTP/2 204 ;access-control-allow-headers: Content-Type access-control-allow-methods: POST;access-control-allow-origin: https://example.com
+  thirdweb   HTTP/2 204 ;access-control-allow-headers: Content-Type access-control-allow-methods: GET, POST, OPTIONS;access-control-allow-origin: * access-control-max-age: 600
+
+done.
